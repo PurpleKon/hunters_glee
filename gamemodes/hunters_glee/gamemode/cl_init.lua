@@ -11,7 +11,7 @@ include( "modules/cl_fallingwind.lua" )
 include( "modules/killfeed/cl_killfeedoverride.lua" )
 include( "modules/cl_spectateflashlight.lua" )
 include( "modules/spawnset/vote/cl_spawnsetvote.lua" )
-include( "modules/spawnset/core/cl_spawnsetgobbler.lua" )
+include( "modules/spawnset/core/cl_spawnsetloader.lua" )
 include( "modules/spawnset/seen/cl_seenmiseries.lua" )
 include( "modules/spawnset/nominate/cl_spawnsetnominate.lua" )
 include( "modules/shopitems/cl_shopgobbler.lua" )
@@ -40,6 +40,7 @@ include( "modules/banking/cl_bankconsent.lua" )
 
 include( "modules/deadplayerfx/cl_souls.lua" )
 include( "modules/deadplayerfx/cl_deaddesaturation.lua" )
+include( "modules/deadpositions/cl_deadpositions.lua" )
 
 include( "modules/bonemaniphandler/cl_bonemanip.lua" )
 
