@@ -51,7 +51,6 @@ include( "modules/spawnset/core/sh_spawnsetcommands.lua" )
 include( "modules/spawnset/vote/sh_spawnsetvote.lua" )
 include( "modules/spawnset/nominate/sh_spawnsetnominate.lua" )
 include( "modules/spawnset/runtime/sh_spawnpoolutil.lua" )
-include( "modules/spawnset/runtime/sh_spawnsetcontent.lua" )
 include( "modules/spawnset/runtime/sh_sethelpers.lua" )
 include( "modules/spawnset/bosses/sh_bosshandler.lua" )
 include( "modules/unsandboxing/sh_unsandboxing.lua" )
@@ -79,7 +78,7 @@ function GM:SharedSetup()
 
 end
 
-function GM:PostCleanupMap()
+local function postCleanupMap()
 
     GAMEMODE:SharedSetup()
 
@@ -104,6 +103,10 @@ function GM:PostCleanupMap()
 
     end
 end
+
+-- round reset, status effect cleanup, and player setup all live in here, any addon's PostCleanupMap hook returning a value would skip GM:PostCleanupMap
+-- with ULib, HOOK_MONITOR_HIGH runs this before every other hook, so none of them can skip it
+hook.Add( "PostCleanupMap", "glee_postcleanupmap", postCleanupMap, HOOK_MONITOR_HIGH )
 
 function GM:InitPostEntity()
     GAMEMODE:SharedSetup()
